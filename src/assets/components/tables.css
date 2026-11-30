@@ -1,0 +1,93 @@
+/* ==========================================================================
+   dash_table.DataTable
+   --------------------------------------------------------------------------
+   Los colores y espaciados base se pasan por props en components/ui.py, porque
+   DataTable los aplica en línea. Aquí solo va lo que las props no alcanzan:
+   hover, fila seleccionada, controles y paginación nativa.
+   ========================================================================== */
+
+.table-card {
+  overflow: hidden;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xs);
+}
+
+.table-footer {
+  padding: 0 12px 12px;
+}
+
+.dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner td,
+.dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner th {
+  transition: background-color 0.12s var(--ease);
+}
+
+.dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner tr:hover td {
+  background-color: var(--surface-sunken) !important;
+}
+
+/* Fila elegida con el radio o el checkbox */
+.dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner tr:has(td.dash-select-cell input:checked) td {
+  background-color: var(--accent-soft) !important;
+}
+
+.dash-table-container td.dash-select-cell,
+.dash-table-container th.dash-select-header {
+  width: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  text-align: center !important;
+}
+
+.dash-table-container td.dash-select-cell input {
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+/* Sin el recuadro rosa por defecto de la celda activa */
+.dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner td.focused {
+  background-color: inherit !important;
+}
+
+.dash-table-container .dash-spreadsheet-container .dash-spreadsheet-inner td.cell--selected {
+  background-color: inherit !important;
+}
+
+.dash-table-container .cell-table .dash-cell div.dash-cell-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Paginación nativa (tablas del simulador) */
+.dash-table-container .previous-next-container {
+  float: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 10px 12px 6px;
+  color: var(--text-2);
+  font-size: 0.8125rem;
+}
+
+.dash-table-container .previous-next-container button {
+  min-width: 30px;
+  height: 30px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+}
+
+.dash-table-container .previous-next-container button:hover:not(:disabled) {
+  background: var(--line);
+  color: var(--text);
+}
+
+.dash-table-container .previous-next-container input.current-page {
+  min-height: 0;
+  padding: 2px 4px;
+  border-radius: 6px;
+}

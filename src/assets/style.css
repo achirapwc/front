@@ -1,0 +1,672 @@
+/* ==========================================================================
+   SGR · Sistema de diseño
+   --------------------------------------------------------------------------
+   Este fichero es la fuente única de tokens. Dash carga los CSS en este orden:
+   assets/ (raíz) -> assets/components/ -> assets/views/, siempre después de
+   Bootstrap, así que aquí se definen variables y estilos base.
+
+   Regla de color: la tinta y el papel construyen la interfaz; el bermellón
+   de marca se reserva para la acción principal de cada vista y para indicar
+   dónde está el usuario. Los colores de estado solo significan estado.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Tinta (negros neutros PwC) */
+  --ink-950: #000000;
+  --ink-900: #111111;
+  --ink-800: #2d2d2d;
+  --ink-700: #464646;
+
+  /* Papel y superficies */
+  --paper: #f8f6f4;
+  --surface: #ffffff;
+  --surface-sunken: #fbf9f7;
+  --line: #ebe6e1;
+  --line-strong: #d7cfc8;
+
+  /* Texto */
+  --text: #1a1a1a;
+  --text-2: #4b4b4b;
+  --text-3: #6b6b6b;
+
+  /* Marca PwC. Dentro de DataTable --accent vale hotpink (variable propia del componente):
+     en estilos que puedan aplicarse a tablas hay que usar --brand.
+     El naranja no alcanza 4.5:1 con texto blanco: sobre naranja se escribe en negro (--on-accent)
+     y el texto naranja sobre fondo claro usa --accent-text. */
+  --brand: #fd5108;
+  --brand-tangerine: #fe7c39;
+  --brand-peach: #ffd5bf;
+  --brand-rose: #ffd9de;
+  --accent: var(--brand);
+  --accent-hover: #e44700;
+  --accent-text: #b33900;
+  --on-accent: #000000;
+  --accent-soft: #fff0e8;
+  --accent-ring: rgba(253, 81, 8, 0.22);
+  --brand-gradient: linear-gradient(120deg, #ffe3e6 0%, #ffe9dc 45%, #fdb08a 100%);
+
+  /* Estado */
+  --success: #17724f;
+  --success-soft: #e4f2ec;
+  --warning: #96600a;
+  --warning-soft: #fbf1dc;
+  --danger: #b3261e;
+  --danger-soft: #fcebe9;
+  --info: #2a5a99;
+  --info-soft: #e8eff8;
+
+  /* Forma */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow-xs: 0 1px 2px rgba(19, 26, 43, 0.05);
+  --shadow-sm: 0 1px 2px rgba(19, 26, 43, 0.05), 0 2px 8px rgba(19, 26, 43, 0.04);
+  --shadow-md: 0 4px 12px rgba(19, 26, 43, 0.07), 0 12px 32px rgba(19, 26, 43, 0.06);
+  --shadow-lg: 0 16px 48px rgba(13, 18, 32, 0.22);
+
+  /* Tipografía */
+  --font-ui: "Hanken Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+
+  /* Estructura */
+  --sidebar-w: 252px;
+  --content-max: 1480px;
+  --control-h: 40px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Bootstrap hereda de aquí */
+  --bs-body-font-family: var(--font-ui);
+  --bs-body-font-size: 0.9375rem;
+  --bs-body-color: var(--text);
+  --bs-body-bg: var(--surface);
+  --bs-border-color: var(--line);
+  --bs-link-color: var(--ink-800);
+  --bs-link-color-rgb: 45, 45, 45;
+  --bs-link-hover-color: var(--accent-text);
+  --bs-link-hover-color-rgb: 179, 57, 0;
+  --bs-primary: var(--accent);
+  --bs-primary-rgb: 253, 81, 8;
+  --bs-secondary-color: var(--text-2);
+  --bs-tertiary-color: var(--text-3);
+
+  /* Alias de la paleta anterior: los usan dcc.Loading y algunas vistas */
+  --primary-color: var(--line-strong);
+  --primary-color-hover: var(--line);
+  --secondary-color: var(--text-3);
+  --secondary-color-hover: var(--text-2);
+  --ternary-color: var(--accent);
+  --ternary-color-hover: var(--accent-hover);
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--paper);
+  /* Degradado cálido de la identidad PwC, muy atenuado para no competir con el contenido */
+  background-image:
+    radial-gradient(1100px 520px at 100% 0%, rgba(253, 81, 8, 0.09), transparent 65%),
+    radial-gradient(900px 460px at 20% 0%, rgba(255, 186, 196, 0.16), transparent 65%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--bs-body-font-size);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.0625rem; }
+h5 { font-size: 0.9375rem; }
+
+p { margin-bottom: 0.75rem; }
+
+a {
+  text-decoration: none;
+  transition: color 0.15s var(--ease);
+}
+
+hr {
+  border-color: var(--line);
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.text-muted { color: var(--text-3) !important; }
+.text-secondary { color: var(--text-2) !important; }
+.text-success { color: var(--success) !important; }
+.text-danger { color: var(--danger) !important; }
+.text-warning { color: var(--warning) !important; }
+
+/* --------------------------------------------------------------------------
+   Estructura de página
+   -------------------------------------------------------------------------- */
+
+.content {
+  margin-left: var(--sidebar-w);
+  padding: 28px 36px 56px;
+  min-height: 100vh;
+  animation: page-in 0.32s var(--ease) both;
+}
+
+.content > * {
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 24px;
+}
+
+.page-header__main {
+  min-width: 0;
+  flex: 1 1 420px;
+}
+
+.page-header__eyebrow {
+  margin: 0 0 4px;
+  color: var(--accent-text);
+  font-size: 0.8125rem;
+  font-weight: 550;
+}
+
+.page-header__title {
+  position: relative;
+  margin: 0;
+  padding-top: 14px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 1.5rem + 1vw, 2.375rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+/* Marca PwC: dos trazos naranjas sobre el título, como en el logotipo */
+.page-header__title::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 46px;
+  height: 5px;
+  background:
+    linear-gradient(var(--brand), var(--brand)) 0 100% / 24px 5px no-repeat,
+    linear-gradient(var(--brand), var(--brand)) 100% 0 / 24px 5px no-repeat;
+  transform: skewX(-32deg);
+  transform-origin: left bottom;
+}
+
+.page-header__subtitle {
+  margin: 6px 0 0;
+  max-width: 68ch;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+
+.page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* dbc.Col dentro de una barra de acciones: sin el padding de la rejilla */
+.page-header__actions .col-auto,
+.page-header__actions [class*="col-"] {
+  width: auto;
+  padding: 0;
+}
+
+.section-title {
+  margin: 32px 0 14px;
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+/* --------------------------------------------------------------------------
+   Tarjetas
+   -------------------------------------------------------------------------- */
+
+.card,
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xs);
+}
+
+.panel {
+  padding: 20px 22px;
+}
+
+.panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.panel__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.panel__hint {
+  margin: 2px 0 0;
+  color: var(--text-3);
+  font-size: 0.8125rem;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.grid--stats { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.grid--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+
+/* --------------------------------------------------------------------------
+   Indicadores
+   -------------------------------------------------------------------------- */
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xs);
+}
+
+.stat__label {
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  font-weight: 550;
+}
+
+.stat__value {
+  color: var(--text);
+  font-size: 1.75rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.stat__hint {
+  color: var(--text-3);
+  font-size: 0.8125rem;
+}
+
+/* Medidor: un ratio contra su límite */
+.meter {
+  height: 6px;
+  margin-top: 10px;
+  overflow: hidden;
+  background: var(--line);
+  border-radius: 999px;
+}
+
+.meter__fill {
+  display: block;
+  height: 100%;
+  background: var(--ink-800);
+  border-radius: 999px;
+}
+
+/* Etiquetas de estado: siempre icono o punto + texto, nunca solo color */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--line);
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.pill--success { background: var(--success-soft); color: var(--success); }
+.pill--warning { background: var(--warning-soft); color: var(--warning); }
+.pill--danger { background: var(--danger-soft); color: var(--danger); }
+.pill--info { background: var(--info-soft); color: var(--info); }
+
+/* --------------------------------------------------------------------------
+   Ficha: pares etiqueta / valor agrupados en secciones
+   -------------------------------------------------------------------------- */
+
+.sheet {
+  columns: 2 400px;
+  column-gap: 16px;
+}
+
+.sheet__section {
+  break-inside: avoid;
+  margin-bottom: 16px;
+  padding: 16px 20px 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xs);
+}
+
+.sheet__title {
+  margin: 0 0 6px;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.sheet__title + .field { border-top: 0; }
+
+.field__label {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.field__value {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.field__value--empty {
+  color: var(--text-3);
+  font-weight: 400;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  column-gap: 40px;
+}
+
+.field-grid .field:first-child,
+.field-grid .field { border-top: 0; border-bottom: 1px solid var(--line); }
+
+/* --------------------------------------------------------------------------
+   Estados vacíos y mensajes en línea
+   -------------------------------------------------------------------------- */
+
+.empty-state {
+  padding: 44px 24px;
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--text-2);
+  text-align: center;
+}
+
+.empty-state i {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--text-3);
+  font-size: 1.5rem;
+}
+
+.empty-state p { margin: 0; }
+
+/* --------------------------------------------------------------------------
+   Modales, alertas y avisos flotantes
+   -------------------------------------------------------------------------- */
+
+.modal-backdrop.show {
+  background: var(--ink-950);
+  opacity: 0.45;
+}
+
+.modal-content {
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+  padding: 18px 24px;
+  background: transparent !important;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal-header h3,
+.modal-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.modal-body {
+  padding: 20px 24px;
+}
+
+.modal-footer {
+  gap: 8px;
+  padding: 14px 24px;
+  background: var(--surface-sunken);
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.modal-footer > * { margin: 0; }
+
+/* Los formularios usan html.Br como separador: el ritmo lo da el CSS */
+.modal-body br { display: none; }
+
+.modal-body h4 {
+  margin: 24px 0 12px !important;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+
+.modal-body > div:first-child h4:first-child { margin-top: 4px !important; }
+
+.modal-body .row { row-gap: 12px; }
+.modal-body .row ~ .row { margin-top: 12px; }
+
+.alert {
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+}
+
+.alert-success { background: var(--success-soft); border-color: #c7e3d7; color: var(--success); }
+.alert-warning { background: var(--warning-soft); border-color: #f0dfb6; color: var(--warning); }
+.alert-danger { background: var(--danger-soft); border-color: #f6d0cc; color: var(--danger); }
+.alert-info { background: var(--info-soft); border-color: #cfdef0; color: var(--info); }
+
+.toast {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+
+/* --------------------------------------------------------------------------
+   Acordeón (listas de intervinientes, garantías, avisos y documentos)
+   -------------------------------------------------------------------------- */
+
+.accordion {
+  --bs-accordion-bg: transparent;
+  --bs-accordion-border-color: var(--line);
+  --bs-accordion-btn-focus-box-shadow: none;
+  --bs-accordion-active-bg: transparent;
+  --bs-accordion-active-color: var(--text);
+  --bs-accordion-btn-padding-y: 14px;
+  --bs-accordion-btn-padding-x: 20px;
+  --bs-accordion-body-padding-x: 20px;
+  --bs-accordion-body-padding-y: 4px;
+}
+
+.accordion-flush {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xs);
+}
+
+.accordion-button {
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.accordion-button p { margin: 0; }
+
+.accordion-button:hover { background: var(--surface-sunken); }
+
+.accordion-body { padding-bottom: 18px; }
+
+/* Detalle de cada elemento: filas "Etiqueta: valor" en rejilla. Intervinientes, garantías y
+   avisos no pueden usar .field porque sus callbacks de edición leen ese texto del árbol. */
+.kv-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  column-gap: 40px;
+}
+
+.kv-list > p {
+  margin: 0;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+
+.kv-list > :not(p) { grid-column: 1 / -1; }
+.kv-list > br { display: none; }
+
+.kv-list .dash-table-container {
+  margin-top: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.accordion-title--alert,
+.accordion-title--alert p { color: var(--danger); }
+
+/* --------------------------------------------------------------------------
+   Informes (Tableau) y utilidades heredadas
+   -------------------------------------------------------------------------- */
+
+.div-subpage-tabs {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 1000px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.tableau-iframe { width: 50%; }
+
+#tableau-viz-container iframe,
+iframe { width: 100% !important; }
+
+.isin_row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+input[type="number"]:out-of-range {
+  border-color: var(--danger) !important;
+  background-color: var(--danger-soft) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Pantallas estrechas y movimiento reducido
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1180px) {
+  :root { --sidebar-w: 72px; }
+  .content { padding: 20px 20px 40px; }
+}
+
+@media (max-width: 640px) {
+  .content { padding: 16px 16px 32px; }
+  .field { grid-template-columns: 1fr; gap: 0; }
+  .field__value { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,44 @@
+/* ==========================================================================
+   Paginador
+   ========================================================================== */
+
+.pagination-component {
+  --bs-pagination-border-width: 0;
+  gap: 4px;
+  margin: 14px 0 0 !important;
+}
+
+.pagination-component .page-link {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm) !important;
+  color: var(--text-2);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  transition: background-color 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.pagination-component .page-link:hover {
+  background: var(--line);
+  color: var(--text);
+}
+
+.pagination-component .page-link:focus {
+  box-shadow: none;
+}
+
+.pagination-component .page-item.active .page-link {
+  background: var(--ink-900);
+  color: #fff;
+}
+
+.pagination-component .page-item.disabled .page-link {
+  background: transparent;
+  color: var(--line-strong);
+}

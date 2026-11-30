@@ -1,0 +1,388 @@
+/* ==========================================================================
+   Solicitudes y admisiones
+   ========================================================================== */
+
+/* Pipeline: una tarjeta por fase, pulsable para filtrar el inventario */
+.adm-pipe {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  margin-bottom: 24px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xs);
+}
+
+.adm-pipe__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 16px 18px 16px 26px;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease);
+}
+
+.adm-pipe__item:last-child { border-right: 0; }
+.adm-pipe__item:hover { background: var(--accent-soft); }
+
+/* Flecha de avance entre fases */
+.adm-pipe__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -7px;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.adm-pipe__item:hover::after { background: var(--accent-soft); }
+
+.adm-pipe__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.adm-pipe__label i { color: var(--brand); }
+
+.adm-pipe__count {
+  color: var(--text);
+  font-size: 1.75rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.adm-pipe__hint {
+  color: var(--text-3);
+  font-size: 0.8125rem;
+}
+
+/* Inventario */
+.adm-inv { margin-top: 8px; }
+
+.adm-inv-head {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.adm-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.adm-filter__search { width: 260px; }
+.adm-filter__dd { min-width: 190px; }
+
+.adm-inv .dash-table-container .dash-cell-value p { margin: 0; }
+
+.adm-inv .dash-table-container a,
+.adm-inv .dash-table-container .cell-markdown a {
+  color: var(--accent-text);
+  font-weight: 650;
+}
+
+/* Ficha de la solicitud */
+.adm-kpis { margin-bottom: 20px; }
+
+.meter__fill--over { background: var(--danger); }
+
+.adm-pane.is-hidden { display: none; }
+
+.adm-pane {
+  animation: page-in 0.24s var(--ease) both;
+}
+
+.adm-block {
+  margin-bottom: 16px;
+  padding: 18px 22px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xs);
+}
+
+.adm-block__title {
+  margin: 0 0 4px;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.adm-block__hint {
+  margin: 0 0 12px;
+  color: var(--text-3);
+  font-size: 0.8125rem;
+}
+
+.adm-block > div:first-child { margin-bottom: 12px; }
+.adm-block > div:first-child .adm-block__hint { margin-bottom: 0; }
+
+.adm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 14px 18px;
+}
+
+.adm-field { min-width: 0; }
+.adm-field--wide { grid-column: 1 / -1; }
+.adm-field--button { display: flex; align-items: flex-end; }
+
+.adm-field__label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.adm-field__hint {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-3);
+  font-size: 0.75rem;
+}
+
+.adm-field .DateInput_input {
+  height: var(--control-h);
+  padding: 6px 12px;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+}
+
+.adm-field .SingleDatePickerInput {
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.adm-radio .form-check-inline { margin-right: 18px; }
+.adm-radio .form-check-input:checked,
+.adm-checklist .form-check-input:checked {
+  background-color: var(--brand);
+  border-color: var(--brand);
+}
+
+.adm-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 8px 24px;
+}
+
+.adm-checklist .form-check { margin: 0; }
+
+/* Alta de garantías */
+.adm-gform {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding: 16px;
+  background: var(--surface-sunken);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+}
+
+.adm-gsum {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--accent-soft);
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+
+.adm-gsum strong { color: var(--text); }
+
+.adm-block .dash-table-container {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+/* Barra de acciones de cada fase */
+.adm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 8px 0 4px;
+}
+
+.adm-inline {
+  display: flex;
+  gap: 10px;
+}
+
+.adm-msg { margin: 8px 0; }
+
+/* Lectura: notas y dictámenes */
+.adm-note { padding: 8px 0; border-top: 1px solid var(--line); }
+.adm-note:first-child { border-top: 0; }
+
+.adm-note__label {
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.adm-note__text {
+  margin: 2px 0 0;
+  white-space: pre-line;
+}
+
+.adm-verdicts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 12px;
+}
+
+.adm-verdict {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+}
+
+.adm-verdict i { font-size: 1.25rem; }
+.adm-verdict div { display: flex; flex-direction: column; line-height: 1.35; }
+.adm-verdict span { color: var(--text-2); font-size: 0.8125rem; }
+
+.adm-verdict--ok { background: var(--success-soft); border-color: #c7e3d7; color: var(--success); }
+.adm-verdict--ko { background: var(--danger-soft); border-color: #f6d0cc; color: var(--danger); }
+
+.adm-checks {
+  margin: 4px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.adm-checks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  color: var(--text-3);
+  font-size: 0.875rem;
+}
+
+.adm-checks li.is-on { color: var(--text); }
+.adm-checks li i { color: var(--line-strong); }
+.adm-checks li.is-on i { color: var(--brand); }
+
+.adm-bar { margin-top: 10px; }
+
+.adm-bar__row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+.adm-bar .meter { margin-top: 4px; }
+.adm-bar__fill { display: block; height: 100%; background: var(--brand); border-radius: 999px; }
+
+.adm-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Historial: línea de tiempo */
+.adm-tl {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 4px;
+  list-style: none;
+}
+
+.adm-tl::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 10px;
+  width: 2px;
+  background: var(--line);
+}
+
+.adm-tl__item {
+  position: relative;
+  display: flex;
+  gap: 18px;
+  padding: 0 0 18px;
+}
+
+.adm-tl__dot {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 14px;
+  height: 14px;
+  margin-top: 4px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--ink-700);
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+.adm-tl__dot--riesgos { background: var(--info); }
+.adm-tl__dot--legal { background: #6a4c93; }
+.adm-tl__dot--comite { background: var(--warning); }
+.adm-tl__dot--formalizacion { background: var(--success); }
+.adm-tl__dot--solicitud { background: var(--brand); }
+
+.adm-tl__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.adm-tl__head .pill { padding: 1px 8px; font-size: 0.75rem; }
+
+.adm-tl__meta {
+  color: var(--text-3);
+  font-size: 0.8125rem;
+}
+
+.adm-tl__detail {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 1180px) {
+  .adm-pipe { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .adm-pipe__item::after { display: none; }
+}
+
+@media (max-width: 640px) {
+  .adm-filter__search,
+  .adm-filter__dd { width: 100%; }
+  .adm-inline { flex-direction: column; }
+}
+
+/* Fichas de lectura (CSS columns) seguidas de un bloque: mantener el ritmo vertical */
+.adm-pane .sheet { margin-bottom: 16px; }

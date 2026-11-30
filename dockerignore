@@ -1,0 +1,30 @@
+# Python files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtualenv
+env/
+venv/
+
+# Build & dist
+build/
+dist/
+
+# Version control
+.git
+.gitignore
+# Dependencies
+dist/
+build/
+# Docs
+*.md
+*.db
+# Temp files
+*.log
+# Files & folders for testing
+ficheros/
+instance/
+
+# Datos de ejecución del módulo de admisiones
+data/

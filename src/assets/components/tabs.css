@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Pestañas (dcc.Tabs)
+   ========================================================================== */
+
+.sgr-tabs-parent {
+  margin-bottom: 16px;
+}
+
+.sgr-tabs.tab-container {
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.sgr-tabs .sgr-tab.tab {
+  flex: 0 0 auto;
+  width: auto;
+  padding: 10px 14px;
+  background: transparent;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+
+.sgr-tabs .sgr-tab.tab:hover {
+  color: var(--text);
+  border-bottom-color: var(--line-strong) !important;
+}
+
+.sgr-tabs .sgr-tab--selected.tab,
+.sgr-tabs .sgr-tab--selected.tab:hover {
+  background: transparent;
+  border-bottom-color: var(--accent) !important;
+  color: var(--text);
+  font-weight: 650;
+}

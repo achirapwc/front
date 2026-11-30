@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Migas de pan
+   ========================================================================== */
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 10px;
+  font-size: 0.8125rem;
+}
+
+.breadcrumb button {
+  padding: 2px 4px;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  color: var(--text-3);
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s var(--ease);
+}
+
+.breadcrumb button:hover {
+  color: var(--text);
+}
+
+.breadcrumb .separator {
+  color: var(--line-strong);
+  font-size: 0.625rem;
+}
+
+.breadcrumb .last-elem,
+.breadcrumb .last-elem span {
+  color: var(--text);
+  font-weight: 600;
+  cursor: default;
+}

@@ -1,0 +1,262 @@
+/* ==========================================================================
+   Vista de inicio
+   ========================================================================== */
+
+.home-insights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* Reparto de contratos por estado: una barra fina y su leyenda con cifras */
+.split {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  margin-bottom: 14px;
+}
+
+.split__part {
+  min-width: 4px;
+  flex-basis: 0;
+}
+
+.split__part:first-child { border-radius: 999px 0 0 999px; }
+.split__part:last-child { border-radius: 0 999px 999px 0; }
+.split__part:only-child { border-radius: 999px; }
+
+.split__part--success,
+.split__swatch--success { background: var(--success); }
+.split__part--warning,
+.split__swatch--warning { background: #d49a2a; }
+.split__part--neutral,
+.split__swatch--neutral { background: var(--line-strong); }
+
+.split__row {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+
+.split__row:first-of-type { border-top: 0; }
+
+.split__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.split__count { font-weight: 600; }
+
+.split__share {
+  color: var(--text-3);
+  text-align: right;
+}
+
+/* Importe por producto: barras ordenadas sobre una misma base */
+.rank__row {
+  padding: 6px 0;
+}
+
+.rank__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 5px;
+  font-size: 0.875rem;
+}
+
+.rank__amount { font-weight: 600; white-space: nowrap; }
+
+.rank__track {
+  height: 8px;
+  overflow: hidden;      /* evita que la barra se salga aunque el % sea erróneo */
+  background: var(--surface-sunken); /* opcional: fondo del track, mejora visual */
+  border-radius: 4px;
+}
+
+.rank__bar {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  max-width: 100%;
+  background: var(--ink-800);
+  border-radius: 0 4px 4px 0;
+}
+
+/* Avisos recientes */
+.notice-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  margin-inline: -8px;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 0.875rem;
+  transition: background-color 0.15s var(--ease);
+}
+
+.notice-row:hover {
+  background: var(--surface-sunken);
+  color: var(--text);
+}
+
+.notice-row__name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notice-row__date { color: var(--text-3); }
+
+.notice-row__contract {
+  grid-column: 1 / -1;
+  color: var(--text-2);
+  font-size: 0.8125rem;
+}
+
+.panel__empty {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 0.875rem;
+}
+
+/* Operativa: una fila por acción, qué hace a la izquierda y el control a la derecha */
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.action-row:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.action-row:last-of-type { padding-bottom: 0; }
+
+.action-row__text {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.action-row__title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.action-row__hint {
+  margin: 1px 0 0;
+  color: var(--text-3);
+  font-size: 0.8125rem;
+}
+
+.action-row__status:not(:empty) {
+  margin-top: 4px;
+  color: var(--text-2);
+  font-size: 0.8125rem;
+}
+
+.action-row__control {
+  flex: 0 0 auto;
+}
+
+.action-row__control .button-base {
+  min-width: 124px;
+}
+
+/* Control de desdobles: resultado + detalle, generados por callback */
+.status-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  font-size: 0.875rem;
+}
+
+/* Importación de ficheros por pasos */
+.div-row-step,
+.div-col-step {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0;
+}
+
+.div-content-block { margin: 16px 0; }
+
+.span-number-current-step,
+.span-number-past-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 10px;
+  border-radius: 50%;
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.span-number-current-step {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.span-number-past-step {
+  background: var(--line);
+  color: var(--text-2);
+}
+
+.span-text-current-step { font-weight: 650; }
+
+.span-text-past-step {
+  color: var(--text-3);
+  font-weight: 400;
+}
+
+.upload-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 72px;
+  margin: 8px 0;
+  background: var(--surface-sunken);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--text-2);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease), background-color 0.15s var(--ease);
+}
+
+.upload-box:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+#div-button-upload-file { width: 100%; }
+
+.upload-file-text {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  background: var(--success-soft);
+  border-radius: var(--radius-sm);
+  color: var(--success);
+  font-weight: 550;
+}

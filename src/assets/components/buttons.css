@@ -1,0 +1,233 @@
+/* ==========================================================================
+   Botones
+   --------------------------------------------------------------------------
+   Jerarquía: primario (bermellón, uno por vista) > sólido (tinta) > neutro
+   (contorno). Las variantes de estado (Activo, Cerrado, Simulación) son
+   etiquetas accionables y siguen los colores de estado.
+   ========================================================================== */
+
+.button-base,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--control-h);
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease),
+    color 0.15s var(--ease), box-shadow 0.15s var(--ease), transform 0.05s var(--ease);
+}
+
+.button-base:active:not(:disabled),
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.button-base:disabled,
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button-base i {
+  font-size: 0.875rem;
+}
+
+/* Primario */
+.button-base,
+.button-base.button-add,
+.btn-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.button-base:hover:not(:disabled),
+.button-base.button-add:hover:not(:disabled),
+.btn-primary:hover:not(:disabled),
+.btn-primary:focus {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--on-accent);
+}
+
+/* Sólido */
+.button-base.button-secondary,
+.button-base.button-blue {
+  background-color: var(--ink-900);
+  border-color: var(--ink-900);
+  color: #fff;
+}
+
+.button-base.button-secondary:hover:not(:disabled),
+.button-base.button-blue:hover:not(:disabled) {
+  background-color: var(--ink-700);
+  border-color: var(--ink-700);
+  color: #fff;
+}
+
+/* Neutro */
+.button-base.button-back,
+.button-base.button-edit,
+.btn-secondary {
+  background-color: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--text);
+  box-shadow: var(--shadow-xs);
+}
+
+.button-base.button-back:hover:not(:disabled),
+.button-base.button-edit:hover:not(:disabled),
+.btn-secondary:hover:not(:disabled),
+.btn-secondary:focus {
+  background-color: var(--surface-sunken);
+  border-color: var(--text-3);
+  color: var(--text);
+}
+
+/* Confirmación positiva */
+.button-base.button-save {
+  background-color: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+
+.button-base.button-save:hover:not(:disabled) {
+  background-color: #115c3f;
+  border-color: #115c3f;
+  color: #fff;
+}
+
+/* Destructivo */
+.button-base.button-delete {
+  background-color: var(--surface);
+  border-color: #f0c4bf;
+  color: var(--danger);
+}
+
+.button-base.button-delete:hover:not(:disabled) {
+  background-color: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* Estado del contrato: etiquetas con forma de botón */
+.button-base.button-state,
+.button-base.button-simulacion,
+.button-base.button-cerrado {
+  border-radius: 999px;
+}
+
+.button-base.button-state {
+  background-color: var(--success-soft);
+  border-color: #c7e3d7;
+  color: var(--success);
+}
+
+.button-base.button-state:hover:not(:disabled) {
+  background-color: #d5eadf;
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.button-base.button-simulacion {
+  background-color: var(--warning-soft);
+  border-color: #f0dfb6;
+  color: var(--warning);
+}
+
+.button-base.button-simulacion:hover:not(:disabled) {
+  background-color: #f7e8c6;
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.button-base.button-cerrado {
+  background-color: var(--line);
+  border-color: var(--line-strong);
+  color: var(--text-2);
+}
+
+.button-base.button-cerrado:hover:not(:disabled) {
+  background-color: var(--line-strong);
+  color: var(--text);
+}
+
+.button-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.button-icon:hover {
+  background: var(--line);
+  color: var(--text);
+}
+
+.empty-space {
+  background-color: transparent;
+}
+
+/* Grupo de acciones dentro de un elemento de lista */
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.row-actions .button-base {
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+/* Confirmación destructiva en modales */
+.btn-danger {
+  background-color: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+.btn-danger:hover:not(:disabled),
+.btn-danger:focus {
+  background-color: #8f1d17;
+  border-color: #8f1d17;
+  color: #fff;
+}
+
+/* Selector de estado del contrato: etiqueta + desplegable */
+.btn-group {
+  align-items: center;
+  gap: 2px;
+}
+
+.btn-group .dropdown-toggle {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 4px 6px;
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-2);
+}
+
+.btn-group .dropdown-toggle:hover:not(:disabled),
+.btn-group .show > .dropdown-toggle {
+  background: var(--line);
+  border-color: transparent;
+  color: var(--text);
+}

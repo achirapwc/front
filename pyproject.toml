@@ -1,0 +1,36 @@
+[tool.poetry]
+name = "prestamos-lombardos"
+version = "0.1.0"
+description = ""
+authors = ["Elisa"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "3.11.*"
+dash = "^2.18.2"
+dash-bootstrap-components = "^1.7.1"
+pandas = "^2.2.3"
+bcrypt = "^4.3.0"
+datadog-api-client = "^2.38.0"
+paramiko = "^3.5.1"
+flask-sqlalchemy = "^3.1.1"
+flask-marshmallow = "^1.3.0"
+flask-jwt-extended = "^4.7.1"
+pydantic = "^2.11.7"
+psycopg2 = "^2.9.10"
+dotenv = "^0.9.9"
+dash-extensions = "1.0.20"
+dash-daq = "^0.6.0"
+marshmallow = "^4.0.0"
+marshmallow-sqlalchemy = "^1.4.2"
+redis = "^6.4.0"
+setuptools = ">=83"
+certifi = ">=2026.10.19"
+pyjwt = "2.14.0"
+cryptography = "50.0.0"
+urllib3 = "2.8.0"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

@@ -1,0 +1,12 @@
+
+*_CIS
+*.csv
+*.SEP
+*.xls
+*.drawio
+#.env
+__pycache__/
+*.py[cod] 
+*.log*
+# Datos de ejecución del módulo de admisiones
+data/

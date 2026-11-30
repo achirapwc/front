@@ -1,0 +1,105 @@
+/* ==========================================================================
+   dcc.Dropdown (react-select) y menús desplegables de Bootstrap
+   ========================================================================== */
+
+.dash-dropdown .Select-control {
+  height: var(--control-h);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  box-shadow: none;
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+
+.dash-dropdown .Select-control:hover {
+  border-color: var(--text-3);
+  box-shadow: none;
+}
+
+.dash-dropdown .Select.is-focused > .Select-control,
+.dash-dropdown .Select.is-open > .Select-control {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.dash-dropdown .Select-placeholder,
+.dash-dropdown .Select--single > .Select-control .Select-value {
+  padding-right: 30px;
+  padding-left: 12px;
+  overflow: hidden;
+  line-height: 38px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dash-dropdown .Select-placeholder {
+  color: var(--text-3);
+}
+
+.dash-dropdown .Select-input {
+  height: 38px;
+  padding-left: 12px;
+}
+
+.dash-dropdown .Select-input > input {
+  min-height: 0;
+  padding: 9px 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.dash-dropdown .Select.is-disabled > .Select-control {
+  background-color: var(--surface-sunken);
+  border-color: var(--line);
+  cursor: not-allowed;
+}
+
+.dash-dropdown .Select-menu-outer {
+  z-index: 1060;
+  margin-top: 4px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+}
+
+.dash-dropdown .Select-option {
+  padding: 8px 12px;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.dash-dropdown .Select-option.is-focused {
+  background-color: var(--surface-sunken);
+}
+
+.dash-dropdown .Select-option.is-selected {
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.dropdown-menu {
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+}
+
+.dropdown-item {
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: var(--surface-sunken);
+  color: var(--text);
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+}

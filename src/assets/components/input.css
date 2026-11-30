@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Campos de formulario
+   ========================================================================== */
+
+.form-control,
+.form-select,
+:where(input[type="text"], input[type="number"], input[type="date"], input[type="email"], input[type="search"], textarea) {
+  min-height: var(--control-h);
+  padding: 8px 12px;
+  background-color: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+
+.form-control:hover:not(:disabled),
+:where(input[type="text"], input[type="number"], input[type="date"], textarea):hover:not(:disabled) {
+  border-color: var(--text-3);
+}
+
+.form-control:focus,
+.form-select:focus,
+:where(input[type="text"], input[type="number"], input[type="date"], input[type="email"], input[type="search"], textarea):focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+  outline: 0;
+}
+
+.form-control:disabled,
+.form-control[readonly],
+:where(input, textarea):disabled {
+  background-color: var(--surface-sunken);
+  border-color: var(--line);
+  color: var(--text-2);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+::placeholder {
+  color: var(--text-3);
+  opacity: 1;
+}
+
+.form-label,
+label {
+  margin-bottom: 4px;
+  color: var(--text-2);
+  font-size: 0.8125rem;
+  font-weight: 550;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--brand);
+}
+
+/* --------------------------------------------------------------------------
+   Buscador
+   -------------------------------------------------------------------------- */
+
+.search-container {
+  position: relative;
+  flex: 1 1 320px;
+  max-width: 460px;
+}
+
+.search-container input {
+  width: 100%;
+  margin: 0 !important;
+  padding-left: 38px;
+}
+
+.search-button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: var(--control-h);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--text-3);
+  pointer-events: none;
+}
+
+.search-button i {
+  font-size: 0.875rem;
+}
+
+/* Barra de herramientas sobre las tablas */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.toolbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
